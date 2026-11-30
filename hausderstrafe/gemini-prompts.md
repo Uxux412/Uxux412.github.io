@@ -1,8 +1,8 @@
-# Knast Quest – Gemini-Prompts für die Grafiken
+# Haus der Strafe – Gemini-Prompts für die Grafiken
 
-Neues Spiel, eigener Ordner `knastquest/`. „Haus der Strafe“ bleibt unverändert erhalten.
+Das Haus der Strafe ist jetzt eine JVA. Die Hauptfigur ist ein Sträfling, verurteilt wegen Bankraub. Er ist erfunden und kein Porträt von Maik I.
 
-**Rahmen:** Du bist Häftling KBS001. Heute ist Entlassungstag. Das Tor öffnet sich erst, wenn du in sechs Gebäuden der JVA verstanden hast, warum es Strafe gibt.
+**Rahmen:** Du bist Sträfling KBS001, verurteilt wegen Bankraub. Heute ist Entlassungstag. Das Tor öffnet sich erst, wenn du in sechs Gebäuden verstanden hast, warum es Strafe gibt.
 
 | Gebäude | Raum im alten Spiel | Thema |
 |---|---|---|
@@ -19,7 +19,7 @@ Neues Spiel, eigener Ordner `knastquest/`. „Haus der Strafe“ bleibt unverän
 1. Alle Bilder im **selben Gemini-Chat** erzeugen, dann bleibt der Stil gleich.
 2. Zuerst den Stilsatz schicken, danach die Prompts der Reihe nach.
 3. Bilder mit Schrift, Menschen (außer Figur und Lernbildern) oder Streifenkleidung neu erzeugen lassen.
-4. Bilder unter diesen Namen hier hochladen: `figur.png`, `gelaende.png`, `raum-aufnahme.png`, `raum-zellentrakt.png`, `raum-sicherheit.png`, `raum-werkstatt.png`, `raum-gericht.png`, `raum-kapelle.png`, `raum-tor.png`, `lernbild-gericht.png`, `lernbild-kapelle.png`. Laufwege und Klickflächen passe ich dann an die Bilder an.
+4. Bilder unter diesen Namen hochladen (Ordner `hausderstrafe/bilder/`): `figur.png`, `gelaende.png`, `raum-aufnahme.png`, `raum-zellentrakt.png`, `raum-sicherheit.png`, `raum-werkstatt.png`, `raum-gericht.png`, `raum-kapelle.png`, `raum-tor.png`, `lernbild-gericht.png`, `lernbild-kapelle.png`. Laufwege und Klickflächen passe ich dann an die Bilder an.
 
 ## 0 · Stilsatz (zuerst schicken)
 
@@ -31,8 +31,8 @@ Für alle folgenden Bilder gilt: Pixel-Art im Stil eines Game-Boy-Advance-Rollen
 
 ```
 Erstelle ein Spritesheet für ein 2D-Spiel: dieselbe Figur 16-mal in einem Raster aus 4 Spalten und 4 Zeilen. Alle Felder gleich groß, die Figur in jedem Feld mittig und gleich groß, die Füße immer auf derselben Höhe.
-Figur: ein Häftling in einem deutschen Gefängnis, Mann um die 35, kurze dunkelbraune Haare, ruhiges, ernstes Gesicht. Kleidung: schlichte blaue Anstaltskleidung (hellblaues Arbeitshemd, dunkelblaue Arbeitshose), graue Turnschuhe. In der linken Hand eine kleine braune Pappmappe.
-Ausdrücklich keine gestreifte Kleidung, keine Nummer auf der Kleidung, keine Handschellen, keine Ketten, keine Tattoos.
+Figur: ein Sträfling in einem deutschen Gefängnis, verurteilt wegen Bankraub. Erfundene Figur, kein echter Mensch. Mann um die 45, kurze graumelierte Haare, Dreitagebart, nachdenkliches, ernstes Gesicht. Kleidung: schlichte blaue Anstaltskleidung (hellblaues Arbeitshemd, dunkelblaue Arbeitshose), graue Turnschuhe. In der linken Hand eine braune Pappmappe, seine Gerichtsakte.
+Ausdrücklich keine gestreifte Kleidung, keine Nummer auf der Kleidung, keine Handschellen, keine Ketten, keine Tattoos, keine Maske, keine Waffe, kein Geldsack.
 Zeile 1: läuft nach unten auf den Betrachter zu, 4 Laufphasen.
 Zeile 2: läuft nach oben vom Betrachter weg (Rückenansicht), 4 Laufphasen.
 Zeile 3: läuft nach rechts (Seitenansicht), 4 Laufphasen.
