@@ -901,7 +901,7 @@ window.CW = {
           ]
         },
         hotspots: [
-          { x: 60, y: 210, r: 54, label: "Menge mit Fackeln",
+          { x: 60, y: 210, r: 54, label: "Wütende Menge",
             frage: "Die Menge will „kurzen Prozess“. Was soll Strafe laut Infotafel mit solchen Strafbedürfnissen tun?",
             options: [
               { t: "Sie bezähmen: Strafe soll Lynchjustiz verhindern.", ok: true, fb: "Richtig: Überschäumende Strafbedürfnisse sollen bezähmt werden (Karte 2)." },
@@ -1871,11 +1871,11 @@ function drawLernbild(g, which, W, H) {
     for (let i = 0; i < 5; i++) { rect(160 + i * 38, 116, 14, 90, "#f6f1e4"); rect(170 + i * 38, 116, 4, 90, "#cfc6ae"); }
     rect(232, 160, 26, 46, "#6b4a2a");
     rect(140, 204, 210, 7, "#d8cfb8"); rect(130, 210, 230, 6, "#cfc6ae");
-    // Menge links: erhobene Fäuste, Fackeln, Schild
+    // Menge links: erhobene Fäuste, Schild (bewusst ohne Fackeln)
     [[22, 236, "#7a3b2e", 1], [50, 242, "#3b5a7a", 0], [78, 234, "#5a6b3b", 1], [104, 244, "#6b4a7a", 0], [36, 262, "#8a6a3a", 0], [90, 266, "#2f4a5a", 1]].forEach(([x, y, col, fackel]) => {
       rect(x - 9, y - 22, 18, 26, col); circ(x, y - 30, 8, "#e2ab80"); rect(x - 8, y + 4, 7, 16, "#2c3542"); rect(x + 1, y + 4, 7, 16, "#2c3542");
       rect(x + 8, y - 44, 5, 24, col); circ(x + 10, y - 46, 4, "#e2ab80");
-      if (fackel) { rect(x + 9, y - 66, 3, 22, "#5a3a1a"); circ(x + 10, y - 70, 6, "#ff7700"); circ(x + 10, y - 72, 3, "#ffd23f"); }
+      if (fackel) { rect(x - 13, y - 44, 5, 24, col); circ(x - 11, y - 46, 4, "#e2ab80"); }
     });
     rect(4, 150, 96, 20, "#f4f1e6"); rect(48, 170, 3, 24, "#5a3a1a"); text("KURZER PROZESS!", 52, 160, 9, "#a5281b");
     // Opfer rechts auf der Bank
