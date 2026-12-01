@@ -836,6 +836,8 @@ window.CW = {
   key: "hausderstrafe-v1",
   introKey: "hausderstrafe",
   maxRaumtext: 85,
+  // Schlusscodewort für den Laufzettel: erscheint erst nach der Entlassung (verschlüsselt, damit es die Textsuche nicht findet)
+  schlussB64: "S09NUEFTUw==",
   leitfrage: "Warum gibt es Strafe?",
   leitfrageKorrigiert: 'Warum <span class="rot">und wozu</span> gibt es Strafe?',
   twistText: "Kant fragt nur nach dem Grund der Strafe: der Tat. Ab Haus 3 geht es auch um den Zweck: die Zukunft.",
@@ -2533,7 +2535,10 @@ function drawLernbild(g, which, W, H) {
           else b.addEventListener("click", () => CWBonus.open(id));
         });
         const w = el(board, "div", null, "btns");
-        if (CWS.solved.ausgang) { const a = btn(w, "🏆 Urkunde &amp; Lösungsblatt", "pokal-klein"); a.addEventListener("click", () => CWPrint.urkunde()); }
+        if (CWS.solved.ausgang) {
+          el(board, "div", "🔑 <b>Schlusscodewort für den Laufzettel:</b> " + atob(CW.schlussB64), "qm-sum");
+          const a = btn(w, "🏆 Urkunde &amp; Lösungsblatt", "pokal-klein"); a.addEventListener("click", () => CWPrint.urkunde());
+        }
         btn(w, "Schließen").addEventListener("click", () => closeBoard());
       });
     }
@@ -2569,7 +2574,7 @@ function drawLernbild(g, which, W, H) {
       const datum = new Date().toLocaleDateString("de-DE");
       const rang = CW.ranks[CWS.solvedCount()];
       const fin = CW.content.ausgang.game;
-      let h = "<div class='urk'><h1>URKUNDE · HAUS DER STRAFE</h1><p>" + CW.urkunde + "</p><p><b>Lösungswort:</b> " + fin.loesungswort + " · <b>Rang:</b> " + esc(rang) + " · " + datum + "</p><p>gez. ROTSTIFT, Sozialdienst der JVA</p><p><i>" + CW.urkundePS + "</i></p></div>";
+      let h = "<div class='urk'><h1>URKUNDE · HAUS DER STRAFE</h1><p>" + CW.urkunde + "</p><p><b>Lösungswort:</b> " + fin.loesungswort + " · <b>Schlusscodewort:</b> " + atob(CW.schlussB64) + " · <b>Rang:</b> " + esc(rang) + " · " + datum + "</p><p>gez. ROTSTIFT, Sozialdienst der JVA</p><p><i>" + CW.urkundePS + "</i></p></div>";
       h += "<h1 class='neu'>Lösungsblatt · Haus der Strafe</h1><p><b>Leitfrage:</b> " + CW.leitfrageKorrigiert + "</p>";
       CW.rooms.forEach(id => {
         const d = CW.content[id];
@@ -2791,7 +2796,7 @@ function tryCollectUV() {
 }
 function showVictory() {
   const n = CWS.solvedCount();
-  document.getElementById("victoryText").innerHTML = "Du hast alle sechs Gebäude untersucht und das Tor mit dem Lösungswort <b>" + CW.content.ausgang.game.loesungswort + "</b> geöffnet.<br><b>Rang: " + RANKS[n] + "</b><br><br>" + CW.content.ausgang.funkspruch + "<br><br>❓ <b>Offene Frage für die nächste Stunde:</b><br><span style=\"font-size:17px\"><b>" + CW.content.ausgang.game.offeneFrage + "</b></span><br><br><b>Tippe auf den Pokal:</b> Urkunde und Lösungsblatt zum Drucken oder Speichern als PDF.";
+  document.getElementById("victoryText").innerHTML = "Du hast alle sechs Gebäude untersucht und das Tor mit dem Lösungswort <b>" + CW.content.ausgang.game.loesungswort + "</b> geöffnet.<br><b>Rang: " + RANKS[n] + "</b><br><br>" + CW.content.ausgang.funkspruch + "<br><br>❓ <b>Offene Frage für die nächste Stunde:</b><br><span style=\"font-size:17px\"><b>" + CW.content.ausgang.game.offeneFrage + "</b></span><br><br><b>Tippe auf den Pokal:</b> Urkunde und Lösungsblatt zum Drucken oder Speichern als PDF.<br><br>🔑 <b>Schlusscodewort für euren Laufzettel:</b><br><span style=\"font:bold 24px Georgia,serif;letter-spacing:4px;color:#7a1f14\">" + atob(CW.schlussB64) + "</span>";
   // Hof der JVA (Gemini, 2026) hinter der Entlassungsmeldung, das Tor rechts im Bild
   if (window.HS_BILDER && HS_BILDER.hof) victoryEl.style.background = "linear-gradient(rgba(15,23,42,.35), rgba(15,23,42,.6)), url(" + HS_BILDER.hof + ") right center / cover no-repeat";
   victoryEl.style.display = "flex";
